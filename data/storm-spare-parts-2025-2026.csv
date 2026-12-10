@@ -1,0 +1,106 @@
+series;part_number;name;repair_minutes;price
+2025;SPS206-41;Lifting motor;30;25
+2025;SPS363;Lifting gear;6;5
+2025;SPS232-51;External Snap Ring;6;5
+2025;SPS207-61;Drive Motor Assembly;20;75
+2025;SPS344;Wheel Hub;3;45
+2025;SPS212;Wheel Hub Cap;1;12,5
+2025;SPS461;Anti-Slip Spikes;2;32
+2025;SPS214;Charging Assembly;30;7,5
+2025;SPS231;Blade Motor Assembly;15;62,5
+2025;SPS238-82;Blade Motor Bracket Assembly;20;20
+2025;SPS239;Blade Motor Wiring Harness Assembly;30;15
+2025;SPS233;Cutter lifting rack gear;5;5
+2025;SPS213-22;Blade Disc;2;12,5
+2025;SPS210;Knife head protection cover;3;10
+2025;SPS352;Anti-clogging disc;1;7,5
+2025;SPS218-31;Collision Hall Sensor Assembly;20;5
+2025;SPS209-11;Omni directional wheel (Left/Right);2;19
+2025;SPS232-52;Camera module;8;45
+2025;SPS229;AM ROBOTS Logo Light Assembly;8;12
+2025;SPS390;Rain sensor;6;7,5
+2025;SPS204;Upper shell;10;26,5
+2025;SPS205;Front shell;8;24
+2025;SPS222-72;Front impact components;6;58,9
+2025;SPS240;Charging Station Upper Base Assembly;2;100
+2025;SPS278;Charging Pile Base;2;87,5
+2025;SPS218-32;STOP button module;6;7,5
+2025;SPS230;LiDAR Assembly;8;800
+2025;SPS241-91;Bottom Shell Upper Cover;30;28,1
+2025;SPS208-01;LiDAR cooling fan;8;6
+2025;SPS238-81;LiDAR Cable (with No. 4 Waterproof Grommet);12;15
+2025;SPS223;LiDAR Mounting Bracket;8;5
+2025;SPS217;Membrane Switch;30;9,5
+2025;SPS228;Emergency Stop Hall Sensor;15;5
+2025;SPS206-42;Rear Bottom Shell;10;21,75
+2025;SPS222-71;Garage;2;82,5
+2025;SPS320;Chassis;120;25
+2025;SPS241-92;Main Control Board;30;500
+2025;SPS208-02;4G Board Module (US Version);18;17,5
+2025;SPS207-62;4G Board Module (EU Version);18;14,8
+2025;SPS209-12;SIM Module;15;10
+2025;SPS213-21;SIM Board Communication Cable;15;5
+2025;SPS235;STORM 2000/4000 Battery;2;150
+2025;SPS236;STORM 6000 Battery;2;200
+2025;SPS334335-287;Caster Repair Kit;6;69
+2025;SPS50051;Charger;1;70
+2025;SPS258;Laser Cover;2;2,5
+2026;SPS0287;Lifting motor v2;40;25
+2026;SPS363;Lifting gear;6;4
+2026;SPS232-51;External Snap Ring v1,v2;6;2,8
+2026;SPS0279;Drive Motor Assembly v2;20;49,5
+2026;SPS0242;Front Wheel v2;3;26
+2026;SPS212-2;Front Wheel Cap - AM LOGO v2;4,8;5
+2026;SPS0264;Caster Wheel Hub Assembly;5;9
+2026;SPS0346;Caster Wheel Tire;4;9
+2026;SPS0269;Caster Bracket Assembly (Right);6;15
+2026;SPS0270;Caster Bracket Assembly (Left);6;15
+2026;SPS00306;Back Wheel - Right v2;6;26
+2026;SPS00305;Back Wheel - Left v2;6;26
+2026;SPS0265;Blade Motor Assembly v2;20;49
+2026;SPS0266;Blade Motor Bracket Assembly v2;20;10
+2026;SPS0267;Blade Motor Bracket cover with Cable v2;30;18
+2026;SPS233;Cutter lifting rack gear;5;5
+2026;SPS213-22;Blade (Cutting) Disc v1,v2;4;11
+2026;39594574;STORM Blades 10 pcs.;2;6,5
+2026;39664594;STORM Blades 40 pcs.;2;22
+2026;39734579;STORM Blades 300 pcs.;2;139
+2026;SPS0467;Knife head protection cover v2;5;8
+2026;SPS068;Anti-Clog Disc Bearing Block Assembly v2;3;5,2
+2026;SPS352;Anti-clogging disc v1,v2;2;7
+2026;SPS0338;Logo Badge v2;1;2,5
+2026;SPS391;Rain sensor v2 - Black;10;8
+2026;SPS0495;Upper shell - Black;10;42
+2026;SPS0249;Chassis -v2;120;42
+2026;SPS241-91;Bottom Shell Upper Cover;30;28,1
+2026;SPS0536;Rear Bottom Shell - black 2;10;27
+2026;SPS0209;Bumper v2;2;15
+2026;SPS0205-2;Bumper Mounting module v2;10;24
+2026;SPS0271;Charging Assembly v2;25;8
+2026;SPS0205-1;Charging Station Upper Base v2;2;35
+2026;SPS0521;Charging Pile Base v2;2;35
+2026;SPS0512;Charging Station Extended Base Plate v2;2;15
+2026;SPS0276;Charging Station Port Assembly v2;2;15
+2026;SPS0277;Charging Station Main Board Assembly v2;10;18
+2026;SPS218-36;STOP button module v2;6;2,5
+2026;SPS0275;LiDAR Assembly v2;10;350
+2026;SPS0533;LiDAR Mounting Bracket v2;10;7
+2026;SPS0278;LiDAR Cable v2;15;8
+2026;SPS0250;Membrane Switch v2;30;15
+2026;SPS0223;Unipolar Hall Effect Sensor v2;20;3
+2026;SPS0228;Dual Hall Effect Sensor v2;20;4,5
+2026;SPS218-31;Collision Hall Sensor Assembly v1, v2;25;6
+2026;SPS0230;Indicator Light Assembly;15;3,7
+2026;SPS00293;Main Control Board v2;30;257,8
+2026;SPS02301;4G Board Module (EU Version) v2;20;22,5
+2026;SPS0212;4G Comunication cable v2;15;5
+2026;SPS209-12;SIM Module v1,v2;15;4
+2026;SPS213-21;SIM Board Communication Cable v1,v2;15;3
+2026;SPS0235-1;STORM 2000/5000 Battery;2;100
+2026;SPS0236-2;STORM 6500 Battery;2;132
+2026;SPS50051;Charger(EU) v2;1;54
+2026;SPS0270-1;Charger(UK) v2;1;54
+2026;SPS0230-2;Waterproof Speaker v2;10;6
+2026;SPS0280-2;Triple camera Black v2;2;220
+2026;SPS0499;Triple Camera Cover v2;1;9
+2026;SPS00273;Camera module v2;10;42
