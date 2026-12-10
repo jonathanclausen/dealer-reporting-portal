@@ -2,8 +2,8 @@
 /**
  * Plugin Name: AM Dealer Contact Form
  * Plugin URI: https://example.com/am-dealer-contact-form
- * Description: A contact form for dealers to submit defect reports (STORM)
- * Version: 1.0.8
+ * Description: STORM dealer forms: defect reports and warranty claims
+ * Version: 1.1.0
  * Author: Your Name
  * Author URI: https://example.com
  * License: GPL v2 or later
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('AM_DCF_VERSION', '1.0.8');
+define('AM_DCF_VERSION', '1.1.0');
 define('AM_DCF_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('AM_DCF_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -24,11 +24,17 @@ define('AM_DCF_PLUGIN_URL', plugin_dir_url(__FILE__));
 require_once AM_DCF_PLUGIN_DIR . 'includes/class-am-dcf-database.php';
 require_once AM_DCF_PLUGIN_DIR . 'includes/class-am-dcf-form-handler.php';
 require_once AM_DCF_PLUGIN_DIR . 'includes/class-am-dcf-admin.php';
+require_once AM_DCF_PLUGIN_DIR . 'includes/class-am-wc-database.php';
+require_once AM_DCF_PLUGIN_DIR . 'includes/class-am-wc-form-handler.php';
+require_once AM_DCF_PLUGIN_DIR . 'includes/class-am-wc-admin.php';
 
 // Activation hook
 register_activation_hook(__FILE__, 'am_dcf_activate');
 function am_dcf_activate() {
     AM_DCF_Database::create_table();
+    AM_WC_Database::create_tables();
+    am_wc_seed_parts();
+    am_wc_ensure_page();
     flush_rewrite_rules();
 }
 
@@ -44,6 +50,9 @@ function am_dcf_init() {
     // Check for version change to update database
     if (get_option('am_dcf_version') !== AM_DCF_VERSION) {
         AM_DCF_Database::create_table();
+        AM_WC_Database::create_tables();
+        am_wc_seed_parts();
+        am_wc_ensure_page();
         update_option('am_dcf_version', AM_DCF_VERSION);
     }
 
@@ -52,10 +61,12 @@ function am_dcf_init() {
     
     // Initialize form handler
     new AM_DCF_Form_Handler();
+    new AM_WC_Form_Handler();
     
     // Initialize admin if in admin area
     if (is_admin()) {
         new AM_DCF_Admin();
+        new AM_WC_Admin();
     }
 }
 
@@ -88,3 +99,46 @@ function am_dcf_enqueue_scripts() {
     ));
 }
 
+
+/**
+ * Create the "Warranty claim" page once, with the form shortcode.
+ * The page id is kept in am_wc_page_id; delete that option to create it again.
+ */
+function am_wc_ensure_page() {
+    $page_id = (int) get_option('am_wc_page_id');
+    if ($page_id && get_post($page_id)) {
+        return;
+    }
+    $existing = get_page_by_path('warranty-claim');
+    if ($existing) {
+        update_option('am_wc_page_id', $existing->ID);
+        return;
+    }
+    $page_id = wp_insert_post(array(
+        'post_title'   => 'Warranty claim',
+        'post_name'    => 'warranty-claim',
+        'post_status'  => 'publish',
+        'post_type'    => 'page',
+        'post_content' => "<!-- wp:paragraph -->\n<p>Use this form to claim spare parts and labour for a STORM robot repaired under warranty. Choose the robot series first: the spare part list follows the series you choose, and the standard repair time is filled in for you. When you submit, you receive a full copy of the claim by email. We will let you know once the claim is accepted or declined.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[am_warranty_claim_form]\n<!-- /wp:shortcode -->",
+    ));
+    if ($page_id && !is_wp_error($page_id)) {
+        update_option('am_wc_page_id', $page_id);
+    }
+}
+
+/**
+ * Load the bundled spare part list once, when the parts table is still empty.
+ */
+function am_wc_seed_parts() {
+    if (AM_WC_Database::get_parts(null, false)) {
+        return;
+    }
+    $rows = AM_WC_Admin::parse_csv(AM_DCF_PLUGIN_DIR . 'data/storm-spare-parts-2025-2026.csv');
+    if (is_wp_error($rows)) {
+        error_log('AM WC: could not load bundled spare parts: ' . $rows->get_error_message());
+        return;
+    }
+    foreach ($rows as $row) {
+        AM_WC_Database::save_part($row);
+    }
+}

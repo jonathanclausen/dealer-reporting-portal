@@ -1,0 +1,78 @@
+/* STORM warranty claim form. Builds on form.css (am-dcf-*). */
+.am-wc .am-wc-row { display: flex; gap: 20px; }
+.am-wc .am-wc-row > .am-dcf-field-group { flex: 1 1 0; min-width: 0; }
+.am-wc .am-wc-label { display: block; font-size: 13px; font-weight: 600; color: #3c3d3e; margin-bottom: 6px; line-height: 1.4; }
+
+.am-wc select.am-dcf-input {
+    appearance: none; -webkit-appearance: none; display: block; width: 100%; min-height: 52px;
+    padding: 13px 40px 13px 16px; border: 0; border-radius: 0; background-color: #f2f2f2;
+    font-family: inherit; font-size: 16px; color: #333; cursor: pointer; box-shadow: none; margin: 0;
+}
+.am-wc select.am-dcf-input:focus { outline: none; background-color: #e9e9e9; }
+.am-wc select.am-dcf-input:disabled { color: #999; cursor: not-allowed; }
+.am-wc .am-wc-select { position: relative; }
+.am-wc .am-wc-select::after {
+    content: ""; position: absolute; right: 20px; top: 23px; pointer-events: none;
+    border: 6px solid transparent; border-top-color: #747678;
+}
+
+.am-wc .am-wc-seg { display: flex; }
+.am-wc .am-wc-seg label { flex: 1; margin: 0; cursor: pointer; }
+.am-wc .am-wc-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.am-wc .am-wc-seg span {
+    display: block; text-align: center; padding: 12px; background: #f2f2f2; border: 2px solid #f2f2f2;
+    font-size: 16px; font-weight: 600; color: #757575; line-height: 24px;
+}
+.am-wc .am-wc-seg input:checked + span { background: #fff; border-color: #98c82f; color: #98c82f; }
+.am-wc .am-wc-seg input:focus-visible + span { outline: 2px solid #98c82f; outline-offset: 2px; }
+
+.am-wc .am-wc-parts-head,
+.am-wc .am-wc-part-row { display: grid; grid-template-columns: 32px minmax(0, 1.6fr) minmax(0, 1.4fr) 140px 52px; gap: 12px; align-items: start; }
+.am-wc .am-wc-parts-head span { font-size: 12px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: .4px; }
+.am-wc .am-wc-part-row { margin-top: 10px; }
+.am-wc .am-wc-num { font-size: 16px; font-weight: 700; color: #bbb; padding-top: 14px; }
+.am-wc .am-wc-time-value {
+    display: block; min-height: 52px; padding: 13px 18px; border: 2px solid #eee; background: #fff;
+    font-size: 16px; font-weight: 600; color: #1a1a1a; line-height: 22px;
+}
+.am-wc .am-wc-time-value.is-empty { color: #bbb; }
+.am-wc .am-wc-time-hint { display: block; font-size: 12px; color: #7da326; line-height: 1.3; margin-top: 4px; }
+.am-wc .am-wc-remove {
+    width: 52px; height: 52px; border: 2px solid #eee; background: #fff; color: #bbb; font-size: 22px;
+    line-height: 1; cursor: pointer; padding: 0;
+}
+.am-wc .am-wc-remove:hover:not(:disabled) { border-color: #e57373; color: #e57373; }
+.am-wc .am-wc-remove:disabled { opacity: .4; cursor: default; }
+.am-wc .am-wc-add {
+    display: inline-block; margin: 16px 0 0 44px; padding: 10px 20px; border: 2px dashed #98c82f; border-radius: 4px;
+    background: #fff; color: #98c82f; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.am-wc .am-wc-add:hover { background: #faffef; }
+
+.am-wc .am-dcf-error { display: block; color: #c62828; font-size: 13px; margin-top: 4px; }
+.am-wc .has-error .am-dcf-input { box-shadow: inset 0 0 0 2px #e57373 !important; }
+
+.am-wc .am-wc-summary { margin-top: 40px; }
+.am-wc .am-wc-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 15px; border: 0; }
+.am-wc .am-wc-table th, .am-wc .am-wc-table td { padding: 10px 14px; border: 0; border-bottom: 1px solid #eee; text-align: left; color: #333; font-weight: 400; }
+.am-wc .am-wc-table tr > th:first-child { width: 220px; color: #999; font-weight: 600; font-size: 13px; text-transform: uppercase; }
+.am-wc .am-wc-parts-table thead th { background: #f2f2f2; color: #3c3d3e !important; font-size: 13px; font-weight: 700; text-transform: uppercase; width: auto !important; }
+.am-wc .am-wc-table .r { text-align: right; }
+.am-wc .am-wc-sent-to { margin-top: 15px !important; }
+.am-wc .am-wc-again { font-weight: 600; font-size: 15px; color: #98c82f; }
+
+.am-wc .am-wc-login { background: #faffef; border: 2px solid #98c82f; border-radius: 8px; padding: 30px; }
+.am-wc .am-wc-login h3 { margin: 0 0 5px; color: #1a1a1a; font-size: 22px; font-weight: 700; }
+.am-wc .am-wc-login p { font-size: 16px; color: #666; }
+.am-wc .am-wc-login-button { display: inline-block; text-decoration: none; font-size: 18px !important; }
+
+@media (max-width: 760px) {
+    .am-wc .am-wc-row { flex-direction: column; gap: 0; }
+    .am-wc .am-wc-parts-head { display: none; }
+    .am-wc .am-wc-part-row { grid-template-columns: 24px minmax(0, 1fr) 52px; border-bottom: 1px solid #eee; padding-bottom: 12px; }
+    .am-wc .am-wc-part-row > .am-wc-select:nth-of-type(2),
+    .am-wc .am-wc-part-row > .am-wc-time { grid-column: 2 / 3; }
+    .am-wc .am-wc-part-row > .am-wc-remove { grid-row: 1; grid-column: 3; }
+    .am-wc .am-wc-add { margin-left: 0; }
+    .am-wc .am-wc-table tr > th:first-child { width: 120px; }
+}
